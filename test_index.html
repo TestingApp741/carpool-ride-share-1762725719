@@ -1,0 +1,189 @@
+<body>
+  <header style="background-color:#004d40; color:#fff; padding:1rem; text-align:center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <h1>Carpool App Smoke Test</h1>
+    <p style="margin:0.25rem 0 0 0; font-weight:400;">UI and Server Rendering Validation</p>
+  </header>
+
+  <main style="max-width:600px; margin:2rem auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding:0 1rem;">
+    <section aria-labelledby="status-heading" style="border:1px solid #ccc; border-radius:8px; padding:1rem; background:#e0f2f1;">
+      <h2 id="status-heading" style="color:#00796b;">Server Status</h2>
+      <p id="server-status" role="status" aria-live="polite" style="font-size:1.1rem; color:#004d40;">Checking server connectivity...</p>
+      <button id="refresh-status" type="button" aria-label="Refresh server status" style="background:#00796b; color:#fff; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; font-size:1rem; margin-top:0.5rem;">
+        Refresh Status
+      </button>
+    </section>
+
+    <section aria-labelledby="ui-test-heading" style="margin-top:2rem; border:1px solid #ccc; border-radius:8px; padding:1rem; background:#f1f8e9;">
+      <h2 id="ui-test-heading" style="color:#33691e;">UI Components Smoke Test</h2>
+
+      <form id="ride-request-form" aria-describedby="form-instructions" style="display:flex; flex-direction:column; gap:1rem; max-width:100%;">
+        <p id="form-instructions" style="font-size:0.9rem; color:#558b2f;">Simulate a ride request to verify form input and validation.</p>
+
+        <label for="origin" style="font-weight:600;">Origin</label>
+        <input type="text" id="origin" name="origin" placeholder="Enter origin location" required aria-required="true" autocomplete="off" style="padding:0.5rem; border:1px solid #9e9e9e; border-radius:4px; font-size:1rem;"/>
+
+        <label for="destination" style="font-weight:600;">Destination</label>
+        <input type="text" id="destination" name="destination" placeholder="Enter destination location" required aria-required="true" autocomplete="off" style="padding:0.5rem; border:1px solid #9e9e9e; border-radius:4px; font-size:1rem;"/>
+
+        <label for="date" style="font-weight:600;">Date</label>
+        <input type="date" id="date" name="date" required aria-required="true" style="padding:0.5rem; border:1px solid #9e9e9e; border-radius:4px; font-size:1rem;"/>
+
+        <label for="time" style="font-weight:600;">Time</label>
+        <input type="time" id="time" name="time" required aria-required="true" style="padding:0.5rem; border:1px solid #9e9e9e; border-radius:4px; font-size:1rem;"/>
+
+        <label for="seats" style="font-weight:600;">Available Seats</label>
+        <input type="number" id="seats" name="seats" min="1" max="10" value="1" required aria-required="true" style="padding:0.5rem; border:1px solid #9e9e9e; border-radius:4px; font-size:1rem;"/>
+
+        <button type="submit" style="background:#33691e; color:#fff; border:none; padding:0.75rem; border-radius:4px; font-size:1.1rem; cursor:pointer;">
+          Submit Ride Request
+        </button>
+      </form>
+
+      <div id="form-feedback" role="alert" aria-live="assertive" style="margin-top:1rem; font-weight:600;"></div>
+    </section>
+
+    <section aria-labelledby="navigation-test-heading" style="margin-top:2rem; border:1px solid #ccc; border-radius:8px; padding:1rem; background:#e3f2fd;">
+      <h2 id="navigation-test-heading" style="color:#0d47a1;">Navigation Smoke Test</h2>
+      <nav aria-label="Smoke test navigation" style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <button type="button" class="nav-btn" data-target="home" aria-current="page" style="background:#0d47a1; color:#fff; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; flex:1 1 100%; max-width:150px;">
+          Home
+        </button>
+        <button type="button" class="nav-btn" data-target="profile" style="background:#1976d2; color:#fff; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; flex:1 1 100%; max-width:150px;">
+          Profile
+        </button>
+        <button type="button" class="nav-btn" data-target="rides" style="background:#2196f3; color:#fff; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; flex:1 1 100%; max-width:150px;">
+          Rides
+        </button>
+        <button type="button" class="nav-btn" data-target="messages" style="background:#42a5f5; color:#fff; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; flex:1 1 100%; max-width:150px;">
+          Messages
+        </button>
+      </nav>
+      <article id="nav-content" tabindex="0" style="margin-top:1rem; padding:1rem; border:1px solid #90caf9; border-radius:6px; background:#e3f2fd; min-height:100px; font-size:1rem; color:#0d47a1;">
+        <p>Welcome to the Carpool App smoke test. Use the navigation buttons above to simulate page changes.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer style="text-align:center; padding:1rem; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:0.9rem; color:#666;">
+    &copy; 2024 Carpool App Smoke Test
+  </footer>
+
+  <style>
+    /* Focus styles for accessibility */
+    button:focus, input:focus {
+      outline: 3px solid #00796b;
+      outline-offset: 2px;
+    }
+    .nav-btn[aria-current="page"] {
+      box-shadow: 0 0 0 3px #004d40 inset;
+      font-weight: 700;
+    }
+  </style>
+
+  <script>
+    (function() {
+      const serverStatusEl = document.getElementById('server-status');
+      const refreshBtn = document.getElementById('refresh-status');
+      const form = document.getElementById('ride-request-form');
+      const feedbackEl = document.getElementById('form-feedback');
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const navContent = document.getElementById('nav-content');
+
+      // Simulate server connectivity check with a realistic delay and random success/failure
+      function checkServerStatus() {
+        serverStatusEl.textContent = 'Checking server connectivity...';
+        serverStatusEl.style.color = '#004d40';
+
+        // Simulate async server check
+        setTimeout(() => {
+          // Randomly simulate success or failure (90% success rate)
+          if (Math.random() < 0.9) {
+            serverStatusEl.textContent = 'Server is reachable and responding.';
+            serverStatusEl.style.color = '#2e7d32'; // green
+          } else {
+            serverStatusEl.textContent = 'Server unreachable. Please check your connection or backend service.';
+            serverStatusEl.style.color = '#c62828'; // red
+          }
+        }, 1000);
+      }
+
+      refreshBtn.addEventListener('click', () => {
+        checkServerStatus();
+        refreshBtn.focus();
+      });
+
+      // Initial check on page load
+      checkServerStatus();
+
+      // Form submission handler with validation and feedback
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        feedbackEl.textContent = '';
+        feedbackEl.style.color = '';
+
+        const origin = form.origin.value.trim();
+        const destination = form.destination.value.trim();
+        const date = form.date.value;
+        const time = form.time.value;
+        const seats = Number(form.seats.value);
+
+        // Basic validation
+        if (!origin || !destination || !date || !time || !seats) {
+          feedbackEl.textContent = 'Please fill in all required fields correctly.';
+          feedbackEl.style.color = '#c62828';
+          return;
+        }
+        if (origin.toLowerCase() === destination.toLowerCase()) {
+          feedbackEl.textContent = 'Origin and destination cannot be the same.';
+          feedbackEl.style.color = '#c62828';
+          return;
+        }
+        if (seats < 1 || seats > 10) {
+          feedbackEl.textContent = 'Available seats must be between 1 and 10.';
+          feedbackEl.style.color = '#c62828';
+          return;
+        }
+
+        // Simulate successful submission
+        feedbackEl.textContent = `Ride request submitted: ${origin} to ${destination} on ${date} at ${time} with ${seats} seat(s).`;
+        feedbackEl.style.color = '#2e7d32';
+
+        // Reset form after submission
+        form.reset();
+        form.seats.value = 1;
+        form.origin.focus();
+      });
+
+      // Navigation buttons handler
+      navButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Update aria-current for buttons
+          navButtons.forEach(btn => btn.removeAttribute('aria-current'));
+          button.setAttribute('aria-current', 'page');
+
+          // Update content area based on target
+          const target = button.getAttribute('data-target');
+          let content = '';
+          switch(target) {
+            case 'home':
+              content = '<p>Welcome to the Carpool App smoke test. Use the navigation buttons above to simulate page changes.</p>';
+              break;
+            case 'profile':
+              content = '<p><strong>Profile Page</strong>: This is a placeholder to verify profile UI rendering.</p>';
+              break;
+            case 'rides':
+              content = '<p><strong>Rides Page</strong>: This section simulates ride listings and search functionality.</p>';
+              break;
+            case 'messages':
+              content = '<p><strong>Messages Page</strong>: This area simulates secure in-app messaging between users.</p>';
+              break;
+            default:
+              content = '<p>Unknown section.</p>';
+          }
+          navContent.innerHTML = content;
+          navContent.focus();
+        });
+      });
+    })();
+  </script>
+</body>
